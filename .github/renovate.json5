@@ -38,6 +38,7 @@
       "matchPackagePatterns": [
         "^actions/checkout$",
         "^actions/setup-go$",
+        "^gardener/cc-utils$"
       ],
       "matchUpdateTypes": ["minor", "patch", "digest"],
       "automerge": true
