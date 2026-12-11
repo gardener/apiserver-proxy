@@ -12,7 +12,7 @@ on:
 
 jobs:
   prepare:
-    uses: gardener/cc-utils/.github/workflows/prepare.yaml@0839418bcbba5352b752e6486c87a5f0c707cefd # 1.2888.0
+    uses: gardener/cc-utils/.github/workflows/prepare.yaml@25f19dcc8577d61e66908a492970e090e1aa46ee # 1.2889.0
     with:
       mode: ${{ inputs.mode }}
     permissions:
@@ -27,7 +27,7 @@ jobs:
       packages: write
       id-token: write
     secrets: inherit
-    uses: gardener/cc-utils/.github/workflows/oci-ocm.yaml@0839418bcbba5352b752e6486c87a5f0c707cefd # 1.2888.0
+    uses: gardener/cc-utils/.github/workflows/oci-ocm.yaml@25f19dcc8577d61e66908a492970e090e1aa46ee # 1.2889.0
     strategy:
       matrix:
         args:
@@ -56,7 +56,7 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: gardener/cc-utils/.github/actions/trusted-checkout@0839418bcbba5352b752e6486c87a5f0c707cefd # 1.2888.0
+      - uses: gardener/cc-utils/.github/actions/trusted-checkout@25f19dcc8577d61e66908a492970e090e1aa46ee # 1.2889.0
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
@@ -72,7 +72,7 @@ jobs:
           tar czf /tmp/blobs.d/gosec-report.tar.gz gosec-report.sarif
           tar czf /tmp/blobs.d/verify-log.tar.gz -C /tmp/blobs.d verify-log.txt
       - name: add-reports-to-component-descriptor
-        uses: gardener/cc-utils/.github/actions/export-ocm-fragments@0839418bcbba5352b752e6486c87a5f0c707cefd # 1.2888.0
+        uses: gardener/cc-utils/.github/actions/export-ocm-fragments@25f19dcc8577d61e66908a492970e090e1aa46ee # 1.2889.0
         with:
           blobs-directory: /tmp/blobs.d
           ocm-resources: |
