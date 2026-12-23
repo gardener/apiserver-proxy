@@ -78,7 +78,7 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.ref }}
       - name: Set up git identity
-        uses: gardener/cc-utils/.github/actions/setup-git-identity@c727fb89026532bf999bb5b1fe0588270e74bc55 # 1.2897.0
+        uses: gardener/cc-utils/.github/actions/setup-git-identity@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
       - name: Download patch
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
